@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تجديد الكهرباء - مشروع تخرج 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&family=Noto+Serif+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Noto Serif Arabic', 'Playfair Display', 'serif'],
+                        sans: ['Noto Kufi Arabic', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Noto Kufi Arabic', 'Inter', sans-serif;
+            background: #0a0a0a;
+        }
+        .font-serif { font-family: 'Noto Serif Arabic', 'Playfair Display', 'serif'; }
+        
+        /* Color Variables - Black + Beige Theme */
+        :root {
+            --primary: #c9a66b;
+            --primary-light: #d4b87a;
+            --secondary: #8b7355;
+            --secondary-light: #a08060;
+            --accent: #e5c4a1;
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+        }
+        
+        .hero-bg {
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(201, 166, 107, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(139, 115, 85, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(201, 166, 107, 0.03) 0%, transparent 70%),
+                linear-gradient(180deg, #0a0a0a 0%, #0f0f0f 50%, #0a0a0a 100%);
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float-particle 20s infinite ease-in-out;
+        }
+        
+        @keyframes float-particle {
+            0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.3; }
+            25% { transform: translateY(-100px) translateX(50px) scale(1.2); opacity: 0.6; }
+            50% { transform: translateY(-50px) translateX(-30px) scale(0.8); opacity: 0.4; }
+            75% { transform: translateY(-150px) translateX(20px) scale(1.1); opacity: 0.5; }
+        }
+        
+        .spark {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #c9a66b;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #c9a66b, 0 0 20px #c9a66b, 0 0 30px #8b7355;
+            animation: spark-move 3s infinite ease-out;
+            opacity: 0;
+        }
+        
+        @keyframes spark-move {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            10% { opacity: 1; transform: scale(1); }
+            100% { transform: translateY(-200px) scale(0); opacity: 0; }
+        }
+        
+        .glow-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c9a66b, #8b7355, transparent);
+            animation: glow-flow 4s infinite linear;
+            opacity: 0.5;
+        }
+        
+        @keyframes glow-flow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100vw); }
+        }
+        
+        .hero-title-en {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-style: italic;
+            background: linear-gradient(135deg, #f5f5f4 0%, #c9a66b 50%, #8b7355 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            letter-spacing: 0.05em;
+            animation: title-shimmer 5s infinite ease-in-out;
+        }
+        
+        @keyframes title-shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+        
+        @media (min-width: 768px) { .hero-title-en { font-size: 3.5rem; } }
+        @media (min-width: 1024px) { .hero-title-en { font-size: 4rem; } }
+        
+        .hero-title-ar {
+            font-family: 'Noto Serif Arabic', 'Playfair Display', serif;
+            font-size: 1.5rem;
+            line-height: 1.4;
+            color: #78716c;
+            letter-spacing: -0.01em;
+        }
+        
+        @media (min-width: 768px) { .hero-title-ar { font-size: 2rem; } }
+        
+        .glass-card {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(201, 166, 107, 0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(201, 166, 107, 0.4);
+            box-shadow: 0 20px 40px rgba(201, 166, 107, 0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+            transform: translateY(-5px);
+        }
+        
+        .supervisor-card {
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.9) 0%, rgba(30, 30, 30, 0.7) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(201, 166, 107, 0.12);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .supervisor-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #c9a66b, #8b7355);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .supervisor-card:hover::before { opacity: 1; }
+        .supervisor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(201, 166, 107, 0.15);
+            border-color: rgba(201, 166, 107, 0.3);
+        }
+        
+        .supervisor-name-en {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #f5f5f4;
+            letter-spacing: 0.02em;
+            line-height: 1.3;
+        }
+        @media (min-width: 768px) { .supervisor-name-en { font-size: 1.35rem; } }
+        
+        .supervisor-name-ar {
+            font-family: 'Noto Serif Arabic', serif;
+            font-size: 1rem;
+            color: #a8a29e;
+            margin-top: 0.25rem;
+        }
+        @media (min-width: 768px) { .supervisor-name-ar { font-size: 1.1rem; } }
+        
+        .meeting-photo, .gallery-photo {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            cursor: pointer;
+        }
+        
+        .meeting-photo img, .gallery-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .meeting-photo:hover img, .gallery-photo:hover img { transform: scale(1.08); }
+        
+        .meeting-photo .photo-overlay, .gallery-photo .photo-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.9) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            display: flex;
+            align-items: flex-end;
+            padding: 16px;
+        }
+        
+        .meeting-photo:hover .photo-overlay, .gallery-photo:hover .photo-overlay { opacity: 1; }
+        
+        .classic-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            justify-content: center;
+        }
+        .classic-divider::before, .classic-divider::after {
+            content: '';
+            height: 1px;
+            width: 60px;
+        }
+        .classic-divider::before { background: linear-gradient(to left, rgba(201, 166, 107, 0.5), transparent); }
+        .classic-divider::after { background: linear-gradient(to right, rgba(201, 166, 107, 0.5), transparent); }
+        
+        .timeline-line {
+            position: absolute;
+            right: 23px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #c9a66b, #8b7355, transparent);
+        }
+        
+        .gold-accent { color: #c9a66b; }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        
+        .nav-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: rgba(10, 10, 10, 0.9);
+            border-bottom: 1px solid rgba(201, 166, 107, 0.1);
+        }
+        
+        .before-after-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        @media (max-width: 768px) { .before-after-grid { grid-template-columns: 1fr; } }
+        
+        .badge-before {
+            position: absolute;
+            top: 12px; left: 12px; z-index: 5;
+            background: rgba(180, 83, 83, 0.95);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            backdrop-filter: blur(4px);
+        }
+        .badge-after {
+            position: absolute;
+            top: 12px; left: 12px; z-index: 5;
+            background: rgba(139, 115, 85, 0.95);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            backdrop-filter: blur(4px);
+        }
+        .badge-work {
+            position: absolute;
+            top: 12px; left: 12px; z-index: 5;
+            background: rgba(201, 166, 107, 0.95);
+            color: #0a0a0a;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            backdrop-filter: blur(4px);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.7) 0%, rgba(30, 30, 30, 0.5) 100%);
+            border: 1px solid rgba(201, 166, 107, 0.12);
+            transition: all 0.3s;
+        }
+        .stat-card:hover {
+            border-color: rgba(201, 166, 107, 0.3);
+            background: linear-gradient(135deg, rgba(201, 166, 107, 0.08) 0%, rgba(139, 115, 85, 0.05) 100%);
+        }
+        
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            cursor: zoom-out;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 16px;
+            box-shadow: 0 25px 80px rgba(201, 166, 107, 0.2);
+            border: 1px solid rgba(201, 166, 107, 0.2);
+        }
+        
+        .section-dark { background: linear-gradient(180deg, #0a0a0a 0%, #0f0f0f 100%); }
+        .section-darker { background: #080808; }
+        
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #c9a66b, #8b7355);
+            z-index: 100;
+            transform-origin: left;
+            transform: scaleX(0);
+            transition: transform 0.1s;
+        }
+        
+        .mouse-follower {
+            position: fixed;
+            width: 20px; height: 20px;
+            border: 2px solid rgba(201, 166, 107, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease-out, width 0.2s, height 0.2s;
+            transform: translate(-50%, -50%);
+        }
+        .mouse-follower.hover {
+            width: 40px; height: 40px;
+            border-color: rgba(139, 115, 85, 0.8);
+            background: rgba(201, 166, 107, 0.1);
+        }
+        
+        .institute-logo {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            object-fit: contain;
+            border: 3px solid rgba(201, 166, 107, 0.25);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px;
+            transition: all 0.4s;
+        }
+        .institute-logo:hover {
+            border-color: rgba(201, 166, 107, 0.5);
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(201, 166, 107, 0.2);
+        }
+        @media (min-width: 768px) { .institute-logo { width: 120px; height: 120px; } }
+        
+        .nav-logo {
+            width: 46px; height: 46px;
+            border-radius: 50%;
+            object-fit: contain;
+            border: 2px solid rgba(201, 166, 107, 0.25);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 5px;
+            transition: all 0.3s;
+        }
+        .nav-logo:hover {
+            border-color: rgba(201, 166, 107, 0.5);
+            transform: scale(1.08);
+            box-shadow: 0 0 15px rgba(201, 166, 107, 0.2);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-stone-200">
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="mouse-follower" id="mouseFollower"></div>
+    <div id="lightbox" class="lightbox">
+        <img id="lightboxImg" src="" alt="صورة مكبرة">
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="https://z-cdn-media.chatglm.cn/files/5c11036a-811e-4d36-9caf-9541fcd4e3f4.png?auth_key=1875453082-acc47a8705d3402d92713f0891860474-0-140a53ffbc36d1d8181f09c2664f5fcf" alt="شعار المعهد" class="nav-logo">
+                <div>
+                    <span class="font-serif font-semibold text-lg text-stone-100">تجديد الكهرباء</span>
+                    <span class="block text-[10px] text-stone-500 tracking-wider">Electrical Renewal</span>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex items-center gap-5 text-[13px] text-stone-400">
+                <a href="#home" class="nav-link hover:text-[#c9a66b] transition-colors whitespace-nowrap">الرئيسية</a>
+                <a href="#dedication" class="nav-link hover:text-[#c9a66b] transition-colors whitespace-nowrap">الإهداء</a>
+                <a href="#intro" class="nav-link hover:text-[#c9a66b] transition-colors whitespace-nowrap">المقدمة</a>
+                <a href="#planning" class="nav-link hover:text-[#c9a66b] transition-colors whitespace-nowrap">التخطيط</a>
+                <a href="#safety" class="nav-link hover:text-[#8b7355] transition-colors whitespace-nowrap">السلامة</a>
+                <a href="#testing" class="nav-link hover:text-[#c9a66b] transition-colors whitespace-nowrap">الاختبارات</a>
+                <a href="#gallery" class="nav-link hover:text-[#c9a66b] transition-colors whitespace-nowrap">المعرض</a>
+                <a href="#teamwork" class="nav-link hover:text-[#8b7355] transition-colors whitespace-nowrap">العمل الجماعي</a>
+                <a href="#initiatives" class="nav-link hover:text-[#c9a66b] transition-colors whitespace-nowrap">المبادرات</a>
+                <a href="#message" class="nav-link hover:text-[#8b7355] transition-colors whitespace-nowrap">الرسالة</a>
+                <a href="#conclusion" class="nav-link hover:text-[#c9a66b] transition-colors whitespace-nowrap">الخاتمة</a>
+            </div>
+            
+            <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg hover:bg-stone-800/50 transition-colors">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+        
+        <div id="mobileMenu" class="hidden lg:hidden bg-stone-900/95 border-t border-stone-800 px-6 py-4 space-y-2 max-h-[70vh] overflow-y-auto">
+            <a href="#home" class="block text-sm text-stone-300 hover:text-[#c9a66b] py-2">الرئيسية</a>
+            <a href="#dedication" class="block text-sm text-stone-300 hover:text-[#c9a66b] py-2">الإهداء</a>
+            <a href="#intro" class="block text-sm text-stone-300 hover:text-[#c9a66b] py-2">المقدمة</a>
+            <a href="#planning" class="block text-sm text-stone-300 hover:text-[#c9a66b] py-2">التخطيط والإعداد</a>
+            <a href="#safety" class="block text-sm text-stone-300 hover:text-[#8b7355] py-2">إجراءات السلامة</a>
+            <a href="#testing" class="block text-sm text-stone-300 hover:text-[#c9a66b] py-2">اختبار النظام</a>
+            <a href="#gallery" class="block text-sm text-stone-300 hover:text-[#c9a66b] py-2">معرض الصور</a>
+            <a href="#teamwork" class="block text-sm text-stone-300 hover:text-[#8b7355] py-2">العمل الجماعي</a>
+            <a href="#initiatives" class="block text-sm text-stone-300 hover:text-[#c9a66b] py-2">المبادرات الميدانية</a>
+            <a href="#message" class="block text-sm text-stone-300 hover:text-[#8b7355] py-2">رسالة للدفعات القادمة</a>
+            <a href="#conclusion" class="block text-sm text-stone-300 hover:text-[#c9a66b] py-2">الخاتمة</a>
+            <a href="#supervisors" class="block text-sm text-stone-300 hover:text-[#c9a66b] py-2">تحت إشراف</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden hero-bg">
+        <div id="particlesContainer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+        <div class="glow-line" style="top: 20%; animation-delay: 0s;"></div>
+        <div class="glow-line" style="top: 50%; animation-delay: 2s;"></div>
+        <div class="glow-line" style="top: 80%; animation-delay: 4s;"></div>
+        <div id="sparksContainer" class="absolute inset-0 pointer-events-none"></div>
+
+        <div class="absolute inset-8 md:inset-16 border border-[#c9a66b]/10 rounded-3xl pointer-events-none"></div>
+        <div class="absolute inset-10 md:inset-20 border border-[#8b7355]/5 rounded-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto pt-20">
+            <div class="flex justify-center mb-8 animate-on-scroll">
+                <img src="https://z-cdn-media.chatglm.cn/files/5c11036a-811e-4d36-9caf-9541fcd4e3f4.png?auth_key=1875453082-acc47a8705d3402d92713f0891860474-0-140a53ffbc36d1d8181f09c2664f5fcf" alt="شعار المعهد" class="institute-logo">
+            </div>
+
+            <h1 class="hero-title-en font-semibold animate-on-scroll stagger-1">Electrical Renewal</h1>
+            <h2 class="hero-title-ar mt-4 animate-on-scroll stagger-2">تجديد الكهرباء</h2>
+
+            <div class="classic-divider my-8 animate-on-scroll stagger-3">
+                <i data-lucide="diamond" class="w-4 h-4 text-[#c9a66b]"></i>
+            </div>
+
+            <p class="text-lg text-stone-300 mt-4 animate-on-scroll stagger-3">المعهد الفني للمنشآت البحرية</p>
+            <p class="text-sm text-stone-500 mt-1 animate-on-scroll stagger-4">تكنولوجيا الملاحة البحرية والتحكم</p>
+
+            <div class="inline-flex items-center gap-3 px-6 py-3 bg-stone-900/60 rounded-full border border-[#c9a66b]/20 shadow-lg mt-6 animate-on-scroll stagger-4">
+                <i data-lucide="calendar" class="w-4 h-4 text-[#c9a66b]"></i>
+                <span class="text-sm font-medium text-stone-300">العام الدراسي 2026</span>
+            </div>
+
+            <!-- Supervisors Cards -->
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <!-- Card 1: عميدة المعهد -->
+                <div class="supervisor-card rounded-2xl p-5 animate-on-scroll stagger-1">
+                    <div class="text-center">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#c9a66b]/20 to-[#c9a66b]/5 mx-auto mb-3 flex items-center justify-center border border-[#c9a66b]/30">
+                            <i data-lucide="crown" class="w-6 h-6 text-[#c9a66b]"></i>
+                        </div>
+                        <h3 class="supervisor-name-en">Eng. Suzan Magdy</h3>
+                        <h4 class="supervisor-name-ar">المهندسة سوزان مجدي</h4>
+                        <p class="text-xs text-[#c9a66b] mt-2 font-medium">Institute Dean</p>
+                        <p class="text-xs text-stone-500">عميدة المعهد</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: مشرفة المشروع -->
+                <div class="supervisor-card rounded-2xl p-5 animate-on-scroll stagger-2">
+                    <div class="text-center">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#8b7355]/20 to-[#8b7355]/5 mx-auto mb-3 flex items-center justify-center border border-[#8b7355]/30">
+                            <i data-lucide="user-check" class="w-6 h-6 text-[#a08060]"></i>
+                        </div>
+                        <h3 class="supervisor-name-en">Eng. Suzan Magdy</h3>
+                        <h4 class="supervisor-name-ar">المهندسة سوزان مجدي</h4>
+                        <p class="text-xs text-[#a08060] mt-2 font-medium">Project Supervisor</p>
+                        <p class="text-xs text-stone-500">مشرفة المشروع</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: مهندس المشروع -->
+                <div class="supervisor-card rounded-2xl p-5 animate-on-scroll stagger-3">
+                    <div class="text-center">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#8b7355]/20 to-[#8b7355]/5 mx-auto mb-3 flex items-center justify-center border border-[#8b7355]/30">
+                            <i data-lucide="cog" class="w-6 h-6 text-[#8b7355]"></i>
+                        </div>
+                        <h3 class="supervisor-name-en">Eng. Awad Hassan</h3>
+                        <h4 class="supervisor-name-ar">المهندس عوض حسن</h4>
+                        <p class="text-xs text-[#8b7355] mt-2 font-medium">Project Engineer</p>
+                        <p class="text-xs text-stone-500">مهندس المشروع</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 animate-bounce">
+                <i data-lucide="chevrons-down" class="w-8 h-8 text-stone-600 mx-auto"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dedication Section -->
+    <section id="dedication" class="py-24 px-6 section-darker">
+        <div class="max-w-4xl mx-auto animate-on-scroll">
+            <div class="text-center mb-12">
+                <p class="text-xs font-semibold tracking-[0.25em] text-[#c9a66b] uppercase mb-4">Dedication</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-semibold text-stone-100 tracking-tight">الإهداء</h2>
+            </div>
+            <div class="relative glass-card rounded-3xl p-8 md:p-12">
+                <div class="absolute -top-5 right-8 text-7xl font-serif text-[#c9a66b]/20 leading-none">"</div>
+                <div class="space-y-8 text-stone-300 leading-[1.9] text-base md:text-lg">
+                    <div class="border-r-2 border-[#c9a66b]/40 pr-6">
+                        <p class="text-stone-200 font-medium mb-2">"إلى مَن جعلوا من العِلم رسالة، ومن التوجيه أمانة"</p>
+                        <p class="gold-accent font-semibold text-lg">المهندسة الفاضلة سوزان مجدي عميدة المعهد</p>
+                        <p class="gold-accent font-semibold text-lg">والمهندسة سوزان مجدي مشرفة المشروع</p>
+                        <p class="gold-accent font-semibold text-lg">والمهندس القدير عوض حسن مهندس المشروع</p>
+                        <p class="mt-3 text-stone-400">نُهديكم هذا العمل؛ شكراً لثقتكم التي كانت هي "الدفع" الحقيقي لنا، وتقديرًا لخبرتكم التي أضاءت لنا جوانب هذا المشروع.</p>
+                    </div>
+                    <div class="border-r-2 border-[#8b7355]/40 pr-6">
+                        <p class="text-stone-200 font-medium mb-2">"وإلى عائلتنا الثانية فريق مشروع التخرج"</p>
+                        <p class="mt-3 text-stone-400">إلى زملائي "شركاء الميدان" الذين تقاسموا التعب قبل النجاح. نُهدي هذا الإنجاز لأنفسنا؛ لأننا كنا يداً واحدة، وفكراً واحداً، وهدفاً واحداً.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section id="intro" class="py-24 px-6 section-dark">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 animate-on-scroll">
+                <p class="text-xs font-semibold tracking-[0.25em] text-[#c9a66b] uppercase mb-4">Introduction</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-semibold text-stone-100 tracking-tight">المقدمة</h2>
+            </div>
+            
+            <div class="max-w-4xl mx-auto animate-on-scroll">
+                <div class="space-y-6 text-stone-300 leading-[2] text-base md:text-lg text-justify">
+                    <p>تُعد شبكة الكهرباء من العناصر الأساسية داخل أي مؤسسة تعليمية، حيث تعتمد عليها الإضاءة، وتشغيل الأجهزة، والمعامل، مما يؤثر بشكل مباشر على كفاءة العملية التعليمية. ومن خلال المعاينة الميدانية تم ملاحظة وجود بعض المشكلات منها ضعف الإضاءة وتكرار الأعطال الكهربائية، مما قد يؤثر سلبًا على كفاءة الأداء وسلامة الطلاب داخل المعهد.</p>
+                    <p>لذلك جاء هذا المشروع بهدف صيانة وتطوير أنظمة الكهرباء بما يضمن تحسين كفاءتها وبيئة تعليمية آمنة ومستقرة.</p>
+                </div>
+            </div>
+            
+            <!-- Research Problem -->
+            <div class="max-w-4xl mx-auto mt-16 animate-on-scroll">
+                <div class="glass-card rounded-3xl p-8 md:p-10 border-red-500/30">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-red-500/20 flex items-center justify-center">
+                            <i data-lucide="alert-triangle" class="w-6 h-6 text-red-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-2xl font-semibold text-stone-100">مشكلة البحث</h3>
+                            <p class="text-sm text-stone-500">Research Problem</p>
+                        </div>
+                    </div>
+                    <p class="text-stone-400 leading-[2] text-justify mb-6">تتمثل مشكلة المشروع في وجود عدد من الأعطال الكهربائية داخل المعهد:</p>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3 bg-stone-900/50 rounded-xl p-4 border border-red-500/20">
+                            <span class="w-7 h-7 rounded-full bg-red-500 text-white flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">1</span>
+                            <p class="text-sm text-stone-300">ضعف كفاءة الإضاءة في بعض القاعات</p>
+                        </div>
+                        <div class="flex items-start gap-3 bg-stone-900/50 rounded-xl p-4 border border-red-500/20">
+                            <span class="w-7 h-7 rounded-full bg-red-500 text-white flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">2</span>
+                            <p class="text-sm text-stone-300">تكرار الأعطال في المفاتيح والتوصيلات</p>
+                        </div>
+                        <div class="flex items-start gap-3 bg-stone-900/50 rounded-xl p-4 border border-red-500/20">
+                            <span class="w-7 h-7 rounded-full bg-red-500 text-white flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">3</span>
+                            <p class="text-sm text-stone-300">وجود مخاطر محتملة على سلامة الأفراد</p>
+                        </div>
+                        <div class="flex items-start gap-3 bg-stone-900/50 rounded-xl p-4 border border-red-500/20">
+                            <span class="w-7 h-7 rounded-full bg-red-500 text-white flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">4</span>
+                            <p class="text-sm text-stone-300">تأثير سلبي على سير العملية التعليمية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project Importance -->
+            <div class="max-w-4xl mx-auto mt-16 animate-on-scroll">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#c9a66b] to-[#8b7355] flex items-center justify-center shadow-lg">
+                        <i data-lucide="star" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-semibold text-stone-100">أهمية المشروع</h3>
+                        <p class="text-sm text-stone-500">Project Importance</p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="stat-card rounded-2xl p-5 text-center">
+                        <div class="w-10 h-10 rounded-xl bg-[#c9a66b]/20 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="lightbulb" class="w-5 h-5 text-[#c9a66b]"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-stone-200">تحسين جودة الإضاءة</p>
+                    </div>
+                    <div class="stat-card rounded-2xl p-5 text-center">
+                        <div class="w-10 h-10 rounded-xl bg-[#c9a66b]/20 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-[#c9a66b]"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-stone-200">رفع مستوى الأمن والسلامة</p>
+                    </div>
+                    <div class="stat-card rounded-2xl p-5 text-center">
+                        <div class="w-10 h-10 rounded-xl bg-[#c9a66b]/20 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="settings" class="w-5 h-5 text-[#c9a66b]"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-stone-200">تقليل الأعطال المفاجئة</p>
+                    </div>
+                    <div class="stat-card rounded-2xl p-5 text-center">
+                        <div class="w-10 h-10 rounded-xl bg-[#8b7355]/20 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="cpu" class="w-5 h-5 text-[#8b7355]"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-stone-200">الحفاظ على الأجهزة والمعدات</p>
+                    </div>
+                    <div class="stat-card rounded-2xl p-5 text-center md:col-span-2">
+                        <div class="w-10 h-10 rounded-xl bg-[#8b7355]/20 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="play-circle" class="w-5 h-5 text-[#8b7355]"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-stone-200">دعم استمرارية العملية التعليمية بكفاءة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planning Section -->
+    <section id="planning" class="py-24 px-6 section-darker">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 animate-on-scroll">
+                <p class="text-xs font-semibold tracking-[0.25em] text-[#c9a66b] uppercase mb-4">Chapter One</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-semibold text-stone-100 tracking-tight">التخطيط والإعداد</h2>
+            </div>
+            
+            <!-- Project Idea -->
+            <div class="animate-on-scroll mb-20">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#c9a66b] to-[#8b7355] flex items-center justify-center shadow-lg">
+                        <i data-lucide="lightbulb" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-semibold text-stone-100">فكرة المشروع وأهدافه</h3>
+                        <p class="text-sm text-stone-500">Project Idea & Objectives</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-3xl p-8 md:p-10">
+                    <p class="text-stone-300 leading-[2] text-justify mb-8">تعتمد فكرة المشروع على تنفيذ خطة متكاملة لصيانة وإصلاح أنظمة الكهرباء وكاميرات المراقبة داخل المعهد بهدف ضمان كفاءة التشغيل واستمرارية الأداء.</p>
+                    <h4 class="font-semibold text-stone-200 mb-4 text-lg">أهداف المشروع:</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-stone-900/30 border border-stone-800">
+                            <span class="w-6 h-6 rounded-full bg-[#c9a66b]/20 text-[#c9a66b] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">1</span>
+                            <p class="text-sm text-stone-300">تعزيز مستوى الأمان داخل المعهد</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-stone-900/30 border border-stone-800">
+                            <span class="w-6 h-6 rounded-full bg-[#c9a66b]/20 text-[#c9a66b] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">2</span>
+                            <p class="text-sm text-stone-300">تقليل الأعطال الكهربائية المفاجئة</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-stone-900/30 border border-stone-800">
+                            <span class="w-6 h-6 rounded-full bg-[#c9a66b]/20 text-[#c9a66b] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">3</span>
+                            <p class="text-sm text-stone-300">التأكد من سلامة التوصيلات الكهربائية</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-stone-900/30 border border-stone-800">
+                            <span class="w-6 h-6 rounded-full bg-[#c9a66b]/20 text-[#c9a66b] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">4</span>
+                            <p class="text-sm text-stone-300">إطالة العمر الافتراضي للأجهزة</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-stone-900/30 border border-stone-800">
+                            <span class="w-6 h-6 rounded-full bg-[#8b7355]/20 text-[#8b7355] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">5</span>
+                            <p class="text-sm text-stone-300">تحسين كفاءة أنظمة المراقبة</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-stone-900/30 border border-stone-800">
+                            <span class="w-6 h-6 rounded-full bg-[#8b7355]/20 text-[#8b7355] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">6</span>
+                            <p class="text-sm text-stone-300">إكساب الطلاب خبرة عملية في مجال الصيانة</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-stone-900/30 border border-stone-800 md:col-span-2">
+                            <span class="w-6 h-6 rounded-full bg-[#8b7355]/20 text-[#8b7355] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">7</span>
+                            <p class="text-sm text-stone-300">تنمية مهارات العمل الجماعي والتنظيم لدى الطلاب</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Organizational Structure -->
+            <div class="animate-on-scroll mb-20">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#c9a66b] to-[#8b7355] flex items-center justify-center shadow-lg">
+                        <i data-lucide="users" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-semibold text-stone-100">الهيكل التنظيمي</h3>
+                        <p class="text-sm text-stone-500">Organizational Structure</p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card rounded-2xl p-6 hover:border-[#c9a66b]/30">
+                        <div class="w-12 h-12 rounded-2xl bg-[#c9a66b]/20 flex items-center justify-center mb-4">
+                            <i data-lucide="book-open" class="w-6 h-6 text-[#c9a66b]"></i>
+                        </div>
+                        <h4 class="font-semibold text-stone-100 mb-2">مجموعة البحث</h4>
+                        <p class="text-sm text-stone-400">جمع المعلومات وتحليل المشكلات</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6 hover:border-emerald-500/30">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 flex items-center justify-center mb-4">
+                            <i data-lucide="wrench" class="w-6 h-6 text-emerald-400"></i>
+                        </div>
+                        <h4 class="font-semibold text-stone-100 mb-2">مجموعة التنفيذ</h4>
+                        <p class="text-sm text-stone-400">أعمال الصيانة والإصلاح</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6 hover:border-blue-500/30">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/20 flex items-center justify-center mb-4">
+                            <i data-lucide="camera" class="w-6 h-6 text-blue-400"></i>
+                        </div>
+                        <h4 class="font-semibold text-stone-100 mb-2">مجموعة التوثيق</h4>
+                        <p class="text-sm text-stone-400">تصوير وتسجيل مراحل العمل</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6 hover:border-rose-500/30">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-500/20 flex items-center justify-center mb-4">
+                            <i data-lucide="presentation" class="w-6 h-6 text-rose-400"></i>
+                        </div>
+                        <h4 class="font-semibold text-stone-100 mb-2">مجموعة العرض</h4>
+                        <p class="text-sm text-stone-400">إعداد العرض التقديمي</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Execution Methodology -->
+            <div class="animate-on-scroll mb-20">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#c9a66b] to-[#8b7355] flex items-center justify-center shadow-lg">
+                        <i data-lucide="list-checks" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-semibold text-stone-100">منهجية التنفيذ</h3>
+                        <p class="text-sm text-stone-500">Execution Methodology</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-3xl p-8 md:p-10">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="text-center p-5 rounded-2xl bg-gradient-to-b from-[#c9a66b]/10 to-transparent border border-[#c9a66b]/20">
+                            <div class="w-12 h-12 rounded-full bg-[#c9a66b]/20 flex items-center justify-center mx-auto mb-3">
+                                <span class="text-[#c9a66b] font-bold text-lg">1</span>
+                            </div>
+                            <h5 class="font-semibold text-stone-100 text-sm mb-1">المعاينة والتشخيص</h5>
+                            <p class="text-xs text-stone-500">فحص شامل لتحديد المشكلات</p>
+                        </div>
+                        <div class="text-center p-5 rounded-2xl bg-gradient-to-b from-emerald-500/10 to-transparent border border-emerald-500/20">
+                            <div class="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center mx-auto mb-3">
+                                <span class="text-emerald-400 font-bold text-lg">2</span>
+                            </div>
+                            <h5 class="font-semibold text-stone-100 text-sm mb-1">تنفيذ أعمال الصيانة</h5>
+                            <p class="text-xs text-stone-500">إصلاح واستبدال الأعطال</p>
+                        </div>
+                        <div class="text-center p-5 rounded-2xl bg-gradient-to-b from-blue-500/10 to-transparent border border-blue-500/20">
+                            <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center mx-auto mb-3">
+                                <span class="text-blue-400 font-bold text-lg">3</span>
+                            </div>
+                            <h5 class="font-semibold text-stone-100 text-sm mb-1">توثيق مراحل العمل</h5>
+                            <p class="text-xs text-stone-500">تصوير وتسجيل كل مرحلة</p>
+                        </div>
+                        <div class="text-center p-5 rounded-2xl bg-gradient-to-b from-[#8b7355]/10 to-transparent border border-[#8b7355]/20">
+                            <div class="w-12 h-12 rounded-full bg-[#8b7355]/20 flex items-center justify-center mx-auto mb-3">
+                                <span class="text-[#8b7355] font-bold text-lg">4</span>
+                            </div>
+                            <h5 class="font-semibold text-stone-100 text-sm mb-1">إعداد التقرير النهائي</h5>
+                            <p class="text-xs text-stone-500">تجميع النتائج والعرض</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline -->
+            <div class="animate-on-scroll">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#c9a66b] to-[#8b7355] flex items-center justify-center shadow-lg">
+                        <i data-lucide="clock" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-semibold text-stone-100">الجدول الزمني</h3>
+                        <p class="text-sm text-stone-500">Project Timeline</p>
+                    </div>
+                </div>
+                <div class="relative pr-12">
+                    <div class="timeline-line"></div>
+                    <div class="space-y-8">
+                        <div class="relative flex items-start gap-4 animate-on-scroll stagger-1">
+                            <div class="absolute right-[-24px] w-12 h-12 rounded-full bg-gradient-to-br from-[#c9a66b] to-[#a08060] flex items-center justify-center text-white font-bold text-sm shadow-lg z-10">1</div>
+                            <div class="glass-card rounded-2xl p-6 flex-1">
+                                <h4 class="font-semibold text-stone-100 mb-1">مرحلة التخطيط</h4>
+                                <p class="text-sm text-stone-400">تشكيل المجموعات وحصر الأعطال وجمع المادة النظرية</p>
+                            </div>
+                        </div>
+                        <div class="relative flex items-start gap-4 animate-on-scroll stagger-2">
+                            <div class="absolute right-[-24px] w-12 h-12 rounded-full bg-gradient-to-br from-[#c9a66b] to-[#8b7355] flex items-center justify-center text-white font-bold text-sm shadow-lg z-10">2</div>
+                            <div class="glass-card rounded-2xl p-6 flex-1">
+                                <h4 class="font-semibold text-stone-100 mb-1">مرحلة التنفيذ الميداني</h4>
+                                <p class="text-sm text-stone-400">أعمال صيانة الكهرباء والكاميرات مع التوثيق</p>
+                            </div>
+                        </div>
+                        <div class="relative flex items-start gap-4 animate-on-scroll stagger-3">
+                            <div class="absolute right-[-24px] w-12 h-12 rounded-full bg-gradient-to-br from-[#8b7355] to-[#6b5a47] flex items-center justify-center text-white font-bold text-sm shadow-lg z-10">3</div>
+                            <div class="glass-card rounded-2xl p-6 flex-1">
+                                <h4 class="font-semibold text-stone-100 mb-1">مرحلة التوثيق والكتابة</h4>
+                                <p class="text-sm text-stone-400">كتابة فصول البحث وتجهيز الأرشيف البصري</p>
+                            </div>
+                        </div>
+                        <div class="relative flex items-start gap-4 animate-on-scroll stagger-4">
+                            <div class="absolute right-[-24px] w-12 h-12 rounded-full bg-gradient-to-br from-[#8b7355] to-rose-600 flex items-center justify-center text-white font-bold text-sm shadow-lg z-10">4</div>
+                            <div class="glass-card rounded-2xl p-6 flex-1">
+                                <h4 class="font-semibold text-stone-100 mb-1">مرحلة إعداد العرض النهائي</h4>
+                                <p class="text-sm text-stone-400">دمج البحث مع الصور وتجهيز العرض للمناقشة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Procedures -->
+    <section id="safety" class="py-24 px-6 section-dark">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 animate-on-scroll">
+                <p class="text-xs font-semibold tracking-[0.25em] text-[#8b7355] uppercase mb-4">Safety First</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-semibold text-stone-100 tracking-tight">إجراءات السلامة أثناء العمل</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-10 items-center animate-on-scroll">
+                <div>
+                    <p class="text-stone-300 leading-[2] text-justify mb-8">تعد إجراءات السلامة من أهم الخطوات التي يجب الالتزام بها أثناء أعمال الكهرباء وتركيب كاميرات المراقبة وذلك لتجنب الحوادث والإصابات وضمان سير العمل بشكل آمن.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-[#8b7355]/5 border border-[#8b7355]/20">
+                            <div class="w-10 h-10 rounded-lg bg-[#8b7355]/20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-[#a08060]"></i>
+                            </div>
+                            <p class="text-sm text-stone-300">استخدام أدوات سليمة ومعزولة</p>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-[#8b7355]/5 border border-[#8b7355]/20">
+                            <div class="w-10 h-10 rounded-lg bg-[#8b7355]/20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="shield" class="w-5 h-5 text-[#a08060]"></i>
+                            </div>
+                            <p class="text-sm text-stone-300">ارتداء قفازات عازلة لحماية اليدين</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="h-80 rounded-2xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="معدات السلامة" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Testing -->
+    <section id="testing" class="py-24 px-6 section-darker">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 animate-on-scroll">
+                <p class="text-xs font-semibold tracking-[0.25em] text-[#c9a66b] uppercase mb-4">System Testing</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-semibold text-stone-100 tracking-tight">اختبار النظام بعد التركيب</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 animate-on-scroll">
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-[#c9a66b]/20 flex items-center justify-center">
+                            <i data-lucide="sun" class="w-5 h-5 text-[#c9a66b]"></i>
+                        </div>
+                        <h4 class="font-semibold text-stone-100 text-lg">اختبار نظام الإضاءة</h4>
+                    </div>
+                    <div class="h-52 rounded-xl overflow-hidden mb-4 mt-2">
+                        <img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="اختبار الإضاءة" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <p class="text-sm text-stone-400">التأكد من عمل جميع الوحدات وتوزيع الإضاءة بشكل مناسب.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                            <i data-lucide="video" class="w-5 h-5 text-blue-400"></i>
+                        </div>
+                        <h4 class="font-semibold text-stone-100 text-lg">اختبار كاميرات المراقبة</h4>
+                    </div>
+                    <div class="h-52 rounded-xl overflow-hidden mb-4 mt-2">
+                        <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="اختبار الكاميرات" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <p class="text-sm text-stone-400">التأكد من عمل جميع الكاميرات ووضوح الصورة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section id="gallery" class="py-24 px-6 section-dark">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 animate-on-scroll">
+                <p class="text-xs font-semibold tracking-[0.25em] text-[#c9a66b] uppercase mb-4">Photo Gallery</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-semibold text-stone-100 tracking-tight">معرض الصور</h2>
+            </div>
+
+            <div class="animate-on-scroll mb-16">
+                <h3 class="font-serif text-2xl font-semibold text-stone-100 mb-2 text-center">إصلاح الإضاءة</h3>
+                <div class="before-after-grid">
+                    <div class="gallery-photo h-72 shadow-md border border-stone-800/50" onclick="openLightbox(this.querySelector('img').src)">
+                        <span class="badge-before">قبل الصيانة</span>
+                        <img src="https://z-cdn-media.chatglm.cn/files/34377b9a-472f-4f7e-9817-170064f9f064.jpeg?auth_key=1875274867-9800b41fc6ec49159134cd5cf0c368b2-0-a139aae2a749190307fe4ee51ab9dc43" alt="قبل" loading="lazy">
+                    </div>
+                    <div class="gallery-photo h-72 shadow-md border border-stone-800/50" onclick="openLightbox(this.querySelector('img').src)">
+                        <span class="badge-after">بعد الصيانة</span>
+                        <img src="https://z-cdn-media.chatglm.cn/files/5425defd-d912-4259-913a-40b76b97a4e1.jpeg?auth_key=1875274867-7f137f88ef4f453c86f1e00c9ea76a93-0-1e05c470d19260bc50faeb809ff967e1" alt="بعد" loading="lazy">
+                    </div>
+                </div>
+            </div>
+
+            <div class="animate-on-scroll">
+                <h3 class="font-serif text-2xl font-semibold text-stone-100 mb-2 text-center">إصلاح التوصيلات الكهربائية</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="gallery-photo h-56 shadow-md border border-stone-800/50" onclick="openLightbox(this.querySelector('img').src)">
+                        <span class="badge-work">أثناء العمل</span>
+                        <img src="https://z-cdn-media.chatglm.cn/files/4ff7f723-d741-4b42-a575-fd991b796604.jpeg?auth_key=1875275811-d1b87cacee68475ab37dfde95d578013-0-024fbb1ccf7bfb7426b8fba3a0ff46c1" alt="إصلاح توصيلة" loading="lazy">
+                    </div>
+                    <div class="gallery-photo h-56 shadow-md border border-stone-800/50" onclick="openLightbox(this.querySelector('img').src)">
+                        <span class="badge-work">أثناء العمل</span>
+                        <img src="https://z-cdn-media.chatglm.cn/files/0f60c88b-a4c4-4223-8c79-e7173dfd73c3.jpeg?auth_key=1875275811-7ceb2b78a7b54607a19a91f46ad0942e-0-b12039f43be6bce0522c9c5115e0f2f9" alt="عمل" loading="lazy">
+                    </div>
+                    <div class="gallery-photo h-56 shadow-md border border-stone-800/50" onclick="openLightbox(this.querySelector('img').src)">
+                        <span class="badge-work">أثناء العمل</span>
+                        <img src="https://z-cdn-media.chatglm.cn/files/8feed8d1-34d9-4c6b-8eb4-59aff45454a7.jpeg?auth_key=1875275811-3f2c1079b14d4cbba7537118751c10c7-0-8c953aa564a2007b21c5519430132a25" alt="فريق" loading="lazy">
+                    </div>
+                    <div class="gallery-photo h-56 shadow-md border border-stone-800/50" onclick="openLightbox(this.querySelector('img').src)">
+                        <span class="badge-work">أثناء العمل</span>
+                        <img src="https://z-cdn-media.chatglm.cn/files/7a696427-f56a-4600-ab85-0537893e164a.jpeg?auth_key=1875275811-3acc2cae936e470db8d0e0ed47faa853-0-899049a229019bd99303ec7daf44d475" alt="لوحة" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teamwork Benefits -->
+    <section id="teamwork" class="py-24 px-6 section-darker">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 animate-on-scroll">
+                <p class="text-xs font-semibold tracking-[0.25em] text-[#8b7355] uppercase mb-4">Teamwork</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-semibold text-stone-100 tracking-tight">فوائد العمل الجماعي</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 animate-on-scroll">
+                <div class="glass-card rounded-2xl p-6 hover:border-[#c9a66b]/30">
+                    <i data-lucide="users" class="w-8 h-8 text-[#c9a66b] mb-3"></i>
+                    <h4 class="font-semibold text-stone-100 mb-2">قيمة التعاون وروح الفريق</h4>
+                    <p class="text-sm text-stone-400">تعلمنا أن العمل الهندسي ليس مجرد مجهود فردي، بل هو منظومة متكاملة.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 hover:border-[#8b7355]/30">
+                    <i data-lucide="book-open" class="w-8 h-8 text-[#8b7355] mb-3"></i>
+                    <h4 class="font-semibold text-stone-100 mb-2">الانتقال من النظرية للتطبيق</h4>
+                    <p class="text-sm text-stone-400">هذا المشروع كان "المعمل الحقيقي" الذي انتقلنا من خلاله للخبرة الميدانية.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 hover:border-blue-500/30">
+                    <i data-lucide="lightbulb" class="w-8 h-8 text-blue-400 mb-3"></i>
+                    <h4 class="font-semibold text-stone-100 mb-2">مهارة حل المشكلات</h4>
+                    <p class="text-sm text-stone-400">اكتسبنا مهارة "التفكير السريع" وحل المشكلات بشكل فوري.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Field Initiatives -->
+    <section id="initiatives" class="py-24 px-6 section-dark">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 animate-on-scroll">
+                <p class="text-xs font-semibold tracking-[0.25em] text-[#c9a66b] uppercase mb-4">Initiatives</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-semibold text-stone-100 tracking-tight">المبادرات الميدانية والخدمية</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card rounded-2xl p-6 animate-on-scroll">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                            <i data-lucide="box" class="w-5 h-5 text-blue-400"></i>
+                        </div>
+                        <h4 class="font-semibold text-stone-100 text-lg">صيانة المركب (النموذج التعليمي)</h4>
+                    </div>
+                    <div class="h-56 rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="نموذج سفينة" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <p class="text-sm text-stone-400">قام الفريق بأعمال الترميم والصيانة للهيكل الخارجي وإعادة طلائه.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 animate-on-scroll">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+                            <i data-lucide="library" class="w-5 h-5 text-emerald-400"></i>
+                        </div>
+                        <h4 class="font-semibold text-stone-100 text-lg">تنظيف وتنظيم المكتبة</h4>
+                    </div>
+                    <div class="h-56 rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b0bdaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="مكتبة" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <p class="text-sm text-stone-400">حملة لتنظيف وتجهيز المكتبة وتوفير بيئة ملائمة للطلاب.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message to Future Batches -->
+    <section id="message" class="py-24 px-6 section-darker">
+        <div class="max-w-4xl mx-auto animate-on-scroll text-center">
+            <p class="text-xs font-semibold tracking-[0.25em] text-[#8b7355] uppercase mb-4">Message</p>
+            <h2 class="font-serif text-4xl md:text-5xl font-semibold text-stone-100 tracking-tight mb-8">رسالة للدفعات القادمة</h2>
+            <div class="glass-card rounded-3xl p-8 md:p-12 text-right mb-8">
+                <div class="space-y-6 text-stone-300 leading-[1.9] text-base md:text-lg text-justify">
+                    <p>أيماناً منا بأن العلم لا يتوقف عند جدران المحاضرات بل يمتد أثره في خدمة المكان الذي احتضن أحلامنا، نضع بين أيديكم ثمرة جهدنا الميداني كأمانة.</p>
+                    <p class="gold-accent font-semibold">ونحن واثقين أنكم ستكونون خير خلف يحافظ على هذا المعهد.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section id="conclusion" class="py-24 px-6 section-dark">
+        <div class="max-w-4xl mx-auto animate-on-scroll">
+            <div class="text-center mb-12">
+                <p class="text-xs font-semibold tracking-[0.25em] text-[#c9a66b] uppercase mb-4">Conclusion</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-semibold text-stone-100 tracking-tight">الخاتمة</h2>
+            </div>
+            <div class="relative glass-card rounded-3xl p-8 md:p-12">
+                <div class="absolute -top-5 right-8 text-7xl font-serif text-[#c9a66b]/20 leading-none">"</div>
+                <div class="space-y-6 text-stone-300 leading-[2] text-base md:text-lg text-justify">
+                    <p>وفي ختام هذا المشروع حاولنا تقديم فكرة تهدف إلى تجديد وتطوير المنظومة الكهربائية داخل المعهد، بما يدعم العملية التعليمية داخل المعهد.</p>
+                    <p>وفي النهاية نتقدم بخالص الشكر والتقدير لكل من حضر للاستماع إلى عرض مشروعنا، ونتمنى أن يكون مشروعنا قد قدم فكرة مفيدة تسهم في تطوير المعهد وخدمة طلابه.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supervisors -->
+    <section id="supervisors" class="py-24 px-6 section-darker">
+        <div class="max-w-5xl mx-auto animate-on-scroll">
+            <div class="text-center mb-12">
+                <p class="text-xs font-semibold tracking-[0.25em] text-[#c9a66b] uppercase mb-4">Supervision</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-semibold text-stone-100 tracking-tight">تحت إشراف</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Card 1: عميدة المعهد -->
+                <div class="supervisor-card rounded-3xl p-6 text-center">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-[#c9a66b]/20 to-[#c9a66b]/5 mx-auto mb-4 flex items-center justify-center border border-[#c9a66b]/30">
+                        <i data-lucide="crown" class="w-7 h-7 text-[#c9a66b]"></i>
+                    </div>
+                    <h3 class="supervisor-name-en">Eng. Suzan Magdy</h3>
+                    <h4 class="supervisor-name-ar">المهندسة سوزان مجدي</h4>
+                    <p class="text-xs text-[#c9a66b] mt-3 font-medium">Institute Dean</p>
+                    <p class="text-xs text-stone-500">عميدة المعهد</p>
+                    <div class="classic-divider mt-4"><i data-lucide="diamond" class="w-3 h-3 text-[#c9a66b]"></i></div>
+                </div>
+                <!-- Card 2: مشرفة المشروع -->
+                <div class="supervisor-card rounded-3xl p-6 text-center">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-[#a08060]/20 to-[#a08060]/5 mx-auto mb-4 flex items-center justify-center border border-[#a08060]/30">
+                        <i data-lucide="user-check" class="w-7 h-7 text-[#a08060]"></i>
+                    </div>
+                    <h3 class="supervisor-name-en">Eng. Suzan Magdy</h3>
+                    <h4 class="supervisor-name-ar">المهندسة سوزان مجدي</h4>
+                    <p class="text-xs text-[#a08060] mt-3 font-medium">Project Supervisor</p>
+                    <p class="text-xs text-stone-500">مشرفة المشروع</p>
+                    <div class="classic-divider mt-4"><i data-lucide="diamond" class="w-3 h-3 text-[#a08060]"></i></div>
+                </div>
+                <!-- Card 3: مهندس المشروع -->
+                <div class="supervisor-card rounded-3xl p-6 text-center">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-[#8b7355]/20 to-[#8b7355]/5 mx-auto mb-4 flex items-center justify-center border border-[#8b7355]/30">
+                        <i data-lucide="cog" class="w-7 h-7 text-[#8b7355]"></i>
+                    </div>
+                    <h3 class="supervisor-name-en">Eng. Awad Hassan</h3>
+                    <h4 class="supervisor-name-ar">المهندس عوض حسن</h4>
+                    <p class="text-xs text-[#8b7355] mt-3 font-medium">Project Engineer</p>
+                    <p class="text-xs text-stone-500">مهندس المشروع</p>
+                    <div class="classic-divider mt-4"><i data-lucide="diamond" class="w-3 h-3 text-[#8b7355]"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-stone-400 py-16 px-6 border-t border-stone-900">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="flex justify-center items-center gap-4 mb-4">
+                <img src="https://z-cdn-media.chatglm.cn/files/5c11036a-811e-4d36-9caf-9541fcd4e3f4.png?auth_key=1875453082-acc47a8705d3402d92713f0891860474-0-140a53ffbc36d1d8181f09c2664f5fcf" alt="شعار المعهد" class="w-16 h-16 rounded-full object-contain border-2 border-[#c9a66b]/25 bg-white/95 p-2">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#c9a66b] to-[#8b7355] flex items-center justify-center">
+                    <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+                </div>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-stone-100 mb-1">تجديد الكهرباء</h3>
+            <p class="text-sm text-stone-500 mb-8">Electrical Renewal Project - 2026</p>
+            <div class="grid md:grid-cols-3 gap-8 text-center text-sm">
+                <div>
+                    <h4 class="font-semibold text-stone-200 mb-2">المعهد</h4>
+                    <p class="text-stone-500">المعهد الفني للمنشآت البحرية</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-stone-200 mb-2">التخصص</h4>
+                    <p class="text-stone-500">تكنولوجيا الملاحة البحرية والتحكم</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-stone-200 mb-2">العام الدراسي</h4>
+                    <p class="text-stone-500">2026</p>
+                </div>
+            </div>
+            <div class="border-t border-stone-900 mt-12 pt-8 text-center">
+                <p class="text-xs text-stone-600">2026 مشروع تجديد الكهرباء - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="fixed bottom-6 left-6 w-12 h-12 rounded-full bg-gradient-to-br from-[#c9a66b] to-[#8b7355] text-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:shadow-xl hover:scale-110 z-50">
+        <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+        lucide.createIcons();
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+        mobileMenuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('hidden', !menuOpen);
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => { menuOpen = false; mobileMenu.classList.add('hidden'); });
+        });
+
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 600) {
+                backToTop.classList.remove('opacity-0', 'pointer-events-none');
+                backToTop.classList.add('opacity-100');
+            } else {
+                backToTop.classList.add('opacity-0', 'pointer-events-none');
+                backToTop.classList.remove('opacity-100');
+            }
+        });
+        backToTop.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            scrollProgress.style.transform = `scaleX(${scrollTop / docHeight})`;
+        });
+
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, observerOptions);
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        function openLightbox(src) {
+            lightboxImg.src = src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        lightbox.addEventListener('click', () => { lightbox.classList.remove('active'); document.body.style.overflow = ''; });
+
+        function createParticles() {
+            const container = document.getElementById('particlesContainer');
+            if (!container) return;
+            const colors = ['rgba(201, 166, 107, 0.3)', 'rgba(139, 115, 85, 0.2)', 'rgba(255, 255, 255, 0.08)'];
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 6 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        function createSpark() {
+            const container = document.getElementById('sparksContainer');
+            if (!container) return;
+            const spark = document.createElement('div');
+            spark.className = 'spark';
+            spark.style.left = Math.random() * 100 + '%';
+            spark.style.bottom = '0';
+            container.appendChild(spark);
+            setTimeout(() => spark.remove(), 3000);
+        }
+        setInterval(createSpark, 500);
+
+        const mouseFollower = document.getElementById('mouseFollower');
+        let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+        document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+        function animateFollower() {
+            followerX += (mouseX - followerX) * 0.1;
+            followerY += (mouseY - followerY) * 0.1;
+            if (mouseFollower) { mouseFollower.style.left = followerX + 'px'; mouseFollower.style.top = followerY + 'px'; }
+            requestAnimationFrame(animateFollower);
+        }
+        animateFollower();
+        document.querySelectorAll('a, button, .gallery-photo, .glass-card').forEach(el => {
+            el.addEventListener('mouseenter', () => mouseFollower.classList.add('hover'));
+            el.addEventListener('mouseleave', () => mouseFollower.classList.remove('hover'));
+        });
+
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY + 100;
+            sections.forEach(section => {
+                const navLink = document.querySelector(`nav a[href="#${section.getAttribute('id')}"]`);
+                if (navLink) {
+                    if (scrollY >= section.offsetTop && scrollY < section.offsetTop + section.offsetHeight) {
+                        navLink.classList.add('text-[#c9a66b]', 'font-semibold');
+                    } else { navLink.classList.remove('text-[#c9a66b]', 'font-semibold'); }
+                }
+            });
+        });
+
+        if (window.innerWidth < 768) mouseFollower.style.display = 'none';
+    </script>
+</body>
+</html>
